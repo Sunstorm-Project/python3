@@ -1,0 +1,11 @@
+P SSTlsolc  POSIX compatibility library
+P SSTlibfi  Foreign function interface library
+P SSTsqlit  SQLite database library
+P SSTgdbm   GNU dbm database library
+P SSTrdln   GNU readline library
+P SSTncurs  ncurses terminal library
+P SSTossl   OpenSSL cryptography library
+P SSTzlib   zlib compression library
+P SSTbz2    bzip2 compression library
+P SSTxz     XZ Utils compression library
+P SSTexpat  Expat XML parser library

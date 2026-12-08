@@ -1,0 +1,18 @@
+# Package traits — python3
+# Python interpreter and standard library; mixed workloads from
+# bytecode interpretation to C extension modules.
+#
+# python3 is at level 3 (well after gzip at level 1) and the install
+# tarball is large — use gzip compression for the .pkg artifact.
+compression=gz
+
+workload_profileable=no
+loop_heavy=yes
+threads_self_managed=yes
+alias_clean=no
+alignment_clean=yes
+strict_fp=no
+mp_candidate=no
+large_locality_sensitive=yes
+vis_beneficial=no
+expected_outputs=binary,headers,library,man
