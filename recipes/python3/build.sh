@@ -196,6 +196,7 @@ _try_cross_python3() {
     rm -rf "${cross_source_dir}" "${cross_build_dir}" "${WORK}/${source_dir_name}"
     cd "$WORK" && tar xf "${SOURCES}/${source_dir_name}.tgz"
     mv "${WORK}/${source_dir_name}" "${cross_source_dir}"
+    patch -d "${cross_source_dir}" -p1 < "${PKG_DIR}/perfmap-nofollow.patch" || return 1
 
     mkdir -p "${cross_build_dir}"
     cd "${cross_build_dir}"

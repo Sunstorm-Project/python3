@@ -1,0 +1,15 @@
+--- a/Python/sysmodule.c
++++ b/Python/sysmodule.c
+@@ -2707,7 +2707,11 @@
+ #endif
+ 
+ PyAPI_FUNC(int) PyUnstable_PerfMapState_Init(void) {
+-#ifndef MS_WINDOWS
++#if !defined(MS_WINDOWS) && !defined(O_NOFOLLOW)
++    /* A predictable temporary pathname requires a non-following open. */
++    errno = ENOTSUP;
++    return -1;
++#elif !defined(MS_WINDOWS)
+     char filename[100];
+     pid_t pid = getpid();
+     // Use nofollow flag to prevent symlink attacks.
