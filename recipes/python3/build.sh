@@ -383,22 +383,21 @@ _try_cross_python3() {
         fi
     done
 
-    # Confirm the installed binary is still SPARC ELF
-    local installed_python="${staging_dest}${PREFIX}/bin/python3"
-    if [ -f "${installed_python}" ] && file "${installed_python}" 2>/dev/null | grep -qi sparc; then
-        log "    Installed: $(file "${installed_python}" | sed 's/.*: //')"
+    # Resolve the upstream python3 symlink when checking the installed ELF.
+    local python_bin_dir="${staging_dest}${PREFIX}/bin"
+    local installed_python="${python_bin_dir}/python3"
+    if [ -f "${installed_python}" ] && file -L "${installed_python}" 2>/dev/null | grep -qi sparc; then
+        log "    Installed: $(file -L "${installed_python}" | sed 's/.*: //')"
         return 0
     fi
 
-    # If make install overwrote with something wrong, fall back
-    log "    Installed binary is not SPARC ELF — copying cross binary manually"
-    cp "${cross_python_binary}" "${staging_dest}${PREFIX}/bin/python3"
-    chmod 755 "${staging_dest}${PREFIX}/bin/python3"
-
-    if [ -f "${staging_dest}${PREFIX}/bin/python3.14" ]; then
-        rm -f "${staging_dest}${PREFIX}/bin/python3.14"
-        ln -sf python3 "${staging_dest}${PREFIX}/bin/python3.14"
-    fi
+    # Keep the actual interpreter at the versioned path and point the
+    # unversioned entry at it. Remove both entries before copying so an
+    # existing symlink cannot redirect the destination.
+    log "    Installed binary is not SPARC ELF — restoring the cross-built interpreter"
+    rm -f "${installed_python}" "${python_bin_dir}/python3.14" || return 1
+    install -m 0755 "${cross_python_binary}" "${python_bin_dir}/python3.14" || return 1
+    ln -s python3.14 "${installed_python}" || return 1
 
     return 0
 }
