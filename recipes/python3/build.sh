@@ -326,6 +326,7 @@ _try_cross_python3() {
         CPPFLAGS="${cross_cppflags}" \
         CFLAGS="${cross_cflags}" \
         LDFLAGS="${cross_ldflags}" \
+        LIBREADLINE_LIBS="-lreadline -lncurses" \
         LIBS="${cross_libs} -lposix4 -lpthread" \
         LDSHARED="${CC} -shared" \
         LDCXXSHARED="${CXX} -shared" \
