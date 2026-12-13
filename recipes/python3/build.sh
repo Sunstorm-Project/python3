@@ -305,6 +305,9 @@ _try_cross_python3() {
     # Solaris 7 link.h pulls in libelf.h, which rejects 64-bit file offsets.
     # Keep Python large-file support and omit the optional ctypes DLL iterator.
     export ac_cv_func_dl_iterate_phdr=no
+    # ncurses pkg-config embeds the build sysroot in its rpath. Use the
+    # target libraries directly with the common /opt/sst/lib runtime path.
+    export CURSES_LIBS="-lncursesw" PANEL_LIBS="-lpanelw -lncursesw"
     export LINKFORSHARED="-Wl,--export-dynamic"
     "${cross_source_dir}/configure" \
         --host="${TARGET}" \
