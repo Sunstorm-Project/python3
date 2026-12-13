@@ -197,7 +197,6 @@ _try_cross_python3() {
     cd "$WORK" && tar xf "${SOURCES}/${source_dir_name}.tgz"
     mv "${WORK}/${source_dir_name}" "${cross_source_dir}"
     patch -d "${cross_source_dir}" -p1 < "${PKG_DIR}/perfmap-nofollow.patch" || return 1
-    patch -d "${cross_source_dir}" -p1 < "${PKG_DIR}/ctypes-solaris-link.patch" || return 1
 
     mkdir -p "${cross_build_dir}"
     cd "${cross_build_dir}"
