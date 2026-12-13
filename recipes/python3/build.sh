@@ -302,6 +302,9 @@ _try_cross_python3() {
     # Anything python3-specific (interpreter ABI probes, struct dirent
     # quirks, /dev/ptmx file checks) stays inline below.
     source_sst_cache
+    # Solaris 7 link.h pulls in libelf.h, which rejects 64-bit file offsets.
+    # Keep Python large-file support and omit the optional ctypes DLL iterator.
+    export ac_cv_func_dl_iterate_phdr=no
     export LINKFORSHARED="-Wl,--export-dynamic"
     "${cross_source_dir}/configure" \
         --host="${TARGET}" \
