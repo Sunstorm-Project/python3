@@ -1,0 +1,11 @@
+--- a/Modules/_ctypes/callproc.c
++++ b/Modules/_ctypes/callproc.c
+@@ -1676,5 +1676,7 @@
+ // Apple platforms use the dyld API in ctypes.util instead.
+ #if defined(HAVE_DL_ITERATE_PHDR) && !defined(__APPLE__)
+-#include <link.h>
++/* Solaris 7 link.h includes libelf.h, incompatible with large files.
++ * libsolcompat supplies the iterator declarations in sys/link.h. */
++#include <sys/link.h>
+ 
+ static int
