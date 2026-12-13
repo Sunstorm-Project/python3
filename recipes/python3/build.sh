@@ -1,7 +1,7 @@
 PKG_CODE="SSTpy3"
-VERSION="3.14.4"
+VERSION="3.14.11"
 URL="https://www.python.org/ftp/python/${VERSION}/Python-${VERSION}.tgz"
-SHA256="b4c059d5895f030e7df9663894ce3732bfa1b32cd3ab2883980266a45ce3cb3b"
+SHA256="f5ef0f2eee3292c1f4bc08318f5325fa1fbb050d1f1182ec44f261492281a1c4"
 PKG_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 # Build strategy: three-stage (same pattern as perl).
